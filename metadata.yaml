@@ -1,0 +1,5 @@
+homepage: "https://github.com/RHR07"
+documentation: "https://github.com/RHR07/universal-lead-form-datalayer"
+versions:
+  - sha: PUT_YOUR_COMMIT_SHA_HERE
+    changeNotes: Initial release.
