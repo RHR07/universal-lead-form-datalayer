@@ -46,7 +46,7 @@ Values that are not available are left out. For Google Ads enhanced conversions,
 
 ## Other forms
 
-Under **Other forms**, enter the CSS selector of the form, then one of these:
+Under **Other forms**, enter the CSS selector of the form or of an element around it, then one of these:
 
 - the CSS selector of the message shown after the form is sent
 - part of the thank-you page URL, on the same domain

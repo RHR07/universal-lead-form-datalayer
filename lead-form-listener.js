@@ -1,6 +1,6 @@
 /*!
  * Universal Lead Form Datalayer by RHR
- * Version 1.0.0 | Apache License 2.0
+ * Version 1.0.1 | Apache License 2.0
  *
  * Loaded by the Google Tag Manager template of the same name. Watches the
  * forms chosen in the tag and pushes one dataLayer event per successful lead.
@@ -57,6 +57,16 @@
     try {
       return !!selector && el.matches(selector);
     } catch (e) {
+      return false;
+    }
+  }
+
+  // The selector may point to the form itself or to an element around it.
+  function isInside(el, selector) {
+    try {
+      return !!selector && !!el.closest(selector);
+    } catch (e) {
+      log('Invalid CSS selector:', selector);
       return false;
     }
   }
@@ -309,7 +319,7 @@
     if (forms.webflow && form.closest('.w-form')) {
       return { type: 'webflow', id: form.id, name: form.getAttribute('data-name') || form.getAttribute('name') };
     }
-    if (config.otherForm && matches(form, config.otherForm)) {
+    if (config.otherForm && isInside(form, config.otherForm)) {
       return { type: 'other', id: form.id, name: form.getAttribute('name') };
     }
     return null;

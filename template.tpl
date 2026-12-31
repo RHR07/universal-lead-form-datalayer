@@ -197,7 +197,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "otherForm",
         "displayName": "Form CSS selector",
         "simpleValueType": true,
-        "help": "For a form that is not listed above. Also fill in one of the two fields below, so that only sent forms are counted.",
+        "help": "For a form that is not listed above. Select the form or the element around it. Also fill in one of the two fields below, so that only sent forms are counted.",
         "valueHint": "#contact-form"
       },
       {
@@ -324,7 +324,7 @@ const logToConsole = require('logToConsole');
 const makeTableMap = require('makeTableMap');
 const setInWindow = require('setInWindow');
 
-const LISTENER_URL = 'https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.0/lead-form-listener.js';
+const LISTENER_URL = 'https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.1/lead-form-listener.js';
 
 const config = {
   eventName: data.eventName,
@@ -385,7 +385,7 @@ ___WEB_PERMISSIONS___
             "listItem": [
               {
                 "type": 1,
-                "string": "https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.0/lead-form-listener.js"
+                "string": "https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.1/lead-form-listener.js"
               }
             ]
           }
@@ -618,4 +618,4 @@ setup: |-
 
 ___NOTES___
 
-Universal Lead Form Datalayer by RHR, version 1.0.0
+Universal Lead Form Datalayer by RHR, version 1.0.1
