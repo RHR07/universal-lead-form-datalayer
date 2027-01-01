@@ -59,7 +59,7 @@ GTM does not save the tag while one of these fields is empty.
 
 When you tick a WordPress or Webflow form, a **Thank-you / success page URL (optional)** field appears below it. Each form has its own field, so each can have its own page. Fill it in only if that form opens a thank-you or success page on the same domain. Leave it empty if the form shows a message on the same page.
 
-With this field filled in, the event is pushed on the thank-you page, so set this tag to fire on **All Pages**. If no new page opens within 5 seconds, the event is pushed on the form page instead.
+With this field filled in, the event is pushed as soon as the thank-you page loads, so set this tag to fire on **All Pages**. There is no delay. Only if the form is sent but no new page opens within 5 seconds, the event is pushed on the form page instead, so the lead is not lost.
 
 Ninja Forms and the other embedded forms do not have this field. They report the lead themselves.
 
