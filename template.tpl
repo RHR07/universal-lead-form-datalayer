@@ -61,11 +61,41 @@ ___TEMPLATE_PARAMETERS___
         "defaultValue": false
       },
       {
+        "type": "TEXT",
+        "name": "contactForm7ThankYouUrl",
+        "displayName": "Thank-you / success page URL (optional)",
+        "simpleValueType": true,
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "valueHint": "/thank-you or /success",
+        "enablingConditions": [
+          {
+            "paramName": "contactForm7",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ]
+      },
+      {
         "type": "CHECKBOX",
         "name": "elementor",
         "checkboxText": "Elementor Pro",
         "simpleValueType": true,
         "defaultValue": false
+      },
+      {
+        "type": "TEXT",
+        "name": "elementorThankYouUrl",
+        "displayName": "Thank-you / success page URL (optional)",
+        "simpleValueType": true,
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "valueHint": "/thank-you or /success",
+        "enablingConditions": [
+          {
+            "paramName": "elementor",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ]
       },
       {
         "type": "CHECKBOX",
@@ -75,11 +105,41 @@ ___TEMPLATE_PARAMETERS___
         "defaultValue": false
       },
       {
+        "type": "TEXT",
+        "name": "gravityFormsThankYouUrl",
+        "displayName": "Thank-you / success page URL (optional)",
+        "simpleValueType": true,
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "valueHint": "/thank-you or /success",
+        "enablingConditions": [
+          {
+            "paramName": "gravityForms",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ]
+      },
+      {
         "type": "CHECKBOX",
         "name": "wpforms",
         "checkboxText": "WPForms",
         "simpleValueType": true,
         "defaultValue": false
+      },
+      {
+        "type": "TEXT",
+        "name": "wpformsThankYouUrl",
+        "displayName": "Thank-you / success page URL (optional)",
+        "simpleValueType": true,
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "valueHint": "/thank-you or /success",
+        "enablingConditions": [
+          {
+            "paramName": "wpforms",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ]
       },
       {
         "type": "CHECKBOX",
@@ -96,6 +156,21 @@ ___TEMPLATE_PARAMETERS___
         "defaultValue": false
       },
       {
+        "type": "TEXT",
+        "name": "fluentFormsThankYouUrl",
+        "displayName": "Thank-you / success page URL (optional)",
+        "simpleValueType": true,
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "valueHint": "/thank-you or /success",
+        "enablingConditions": [
+          {
+            "paramName": "fluentForms",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ]
+      },
+      {
         "type": "CHECKBOX",
         "name": "formidableForms",
         "checkboxText": "Formidable Forms",
@@ -103,11 +178,41 @@ ___TEMPLATE_PARAMETERS___
         "defaultValue": false
       },
       {
+        "type": "TEXT",
+        "name": "formidableFormsThankYouUrl",
+        "displayName": "Thank-you / success page URL (optional)",
+        "simpleValueType": true,
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "valueHint": "/thank-you or /success",
+        "enablingConditions": [
+          {
+            "paramName": "formidableForms",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ]
+      },
+      {
         "type": "CHECKBOX",
         "name": "forminator",
         "checkboxText": "Forminator",
         "simpleValueType": true,
         "defaultValue": false
+      },
+      {
+        "type": "TEXT",
+        "name": "forminatorThankYouUrl",
+        "displayName": "Thank-you / success page URL (optional)",
+        "simpleValueType": true,
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "valueHint": "/thank-you or /success",
+        "enablingConditions": [
+          {
+            "paramName": "forminator",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ]
       }
     ]
   },
@@ -170,6 +275,21 @@ ___TEMPLATE_PARAMETERS___
         "defaultValue": false
       },
       {
+        "type": "TEXT",
+        "name": "webflowThankYouUrl",
+        "displayName": "Thank-you / success page URL (optional)",
+        "simpleValueType": true,
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "valueHint": "/thank-you or /success",
+        "enablingConditions": [
+          {
+            "paramName": "webflow",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ]
+      },
+      {
         "type": "CHECKBOX",
         "name": "marketo",
         "checkboxText": "Marketo",
@@ -207,7 +327,7 @@ ___TEMPLATE_PARAMETERS___
           },
           {
             "value": "page",
-            "displayValue": "Yes, it opens a thank-you page"
+            "displayValue": "Yes, it opens a thank-you / success page"
           }
         ],
         "simpleValueType": true,
@@ -264,10 +384,10 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "TEXT",
         "name": "thankYouUrl",
-        "displayName": "Thank-you page URL contains",
+        "displayName": "Thank-you / success page URL",
         "simpleValueType": true,
-        "help": "Send a test form and look at the address of the page that opens. For example.com/thank-you enter <strong>/thank-you</strong>. The page must be on the same domain as the form. Also used for the WordPress and Webflow forms above.",
-        "valueHint": "/thank-you",
+        "help": "Send a test form and look at the address of the page that opens. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The page must be on the same domain as the form.",
+        "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
             "paramName": "otherMethod",
@@ -278,7 +398,7 @@ ___TEMPLATE_PARAMETERS___
         "valueValidators": [
           {
             "type": "NON_EMPTY",
-            "errorMessage": "Enter part of the thank-you page URL."
+            "errorMessage": "Enter part of the thank-you or success page URL."
           }
         ]
       }
@@ -337,21 +457,6 @@ ___TEMPLATE_PARAMETERS___
     "groupStyle": "ZIPPY_CLOSED",
     "subParams": [
       {
-        "type": "TEXT",
-        "name": "listedThankYouUrl",
-        "displayName": "Thank-you page URL contains (WordPress and Webflow forms)",
-        "simpleValueType": true,
-        "help": "Optional. Fill this in only if a WordPress or Webflow form ticked above opens a thank-you page on the same domain.",
-        "valueHint": "/thank-you",
-        "enablingConditions": [
-          {
-            "paramName": "otherMethod",
-            "paramValue": "page",
-            "type": "NOT_EQUALS"
-          }
-        ]
-      },
-      {
         "type": "SIMPLE_TABLE",
         "name": "parameters",
         "displayName": "Extra event parameters",
@@ -405,7 +510,7 @@ const logToConsole = require('logToConsole');
 const makeTableMap = require('makeTableMap');
 const setInWindow = require('setInWindow');
 
-const LISTENER_URL = 'https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.1/lead-form-listener.js';
+const LISTENER_URL = 'https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.3/lead-form-listener.js';
 
 const usesMessage = data.otherMethod === 'message';
 const usesPage = data.otherMethod === 'page';
@@ -434,7 +539,17 @@ const config = {
   },
   otherForm: (usesMessage || usesPage) && data.otherForm || '',
   otherSuccess: usesMessage && data.otherSuccess || '',
-  thankYouUrl: usesPage && data.thankYouUrl || data.listedThankYouUrl || '',
+  thankYouUrls: {
+    contact_form_7: data.contactForm7 && data.contactForm7ThankYouUrl || '',
+    elementor: data.elementor && data.elementorThankYouUrl || '',
+    gravity_forms: data.gravityForms && data.gravityFormsThankYouUrl || '',
+    wpforms: data.wpforms && data.wpformsThankYouUrl || '',
+    fluent_forms: data.fluentForms && data.fluentFormsThankYouUrl || '',
+    formidable_forms: data.formidableForms && data.formidableFormsThankYouUrl || '',
+    forminator: data.forminator && data.forminatorThankYouUrl || '',
+    webflow: data.webflow && data.webflowThankYouUrl || '',
+    other: usesPage && data.thankYouUrl || ''
+  },
   userData: data.userData,
   countryCode: data.countryCode || '',
   requireConsent: !!data.requireConsent,
@@ -469,7 +584,7 @@ ___WEB_PERMISSIONS___
             "listItem": [
               {
                 "type": 1,
-                "string": "https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.1/lead-form-listener.js"
+                "string": "https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.3/lead-form-listener.js"
               }
             ]
           }
@@ -693,22 +808,29 @@ scenarios:
     runCode(mockData);
     assertThat(globals.rhrLeadFormConfig.otherForm).isEqualTo('#contact-form');
     assertThat(globals.rhrLeadFormConfig.otherSuccess).isEqualTo('.success-message');
-    assertThat(globals.rhrLeadFormConfig.thankYouUrl).isEqualTo('');
+    assertThat(globals.rhrLeadFormConfig.thankYouUrls.other).isEqualTo('');
     mockData.otherMethod = 'page';
     runCode(mockData);
     assertThat(globals.rhrLeadFormConfig.otherForm).isEqualTo('#contact-form');
     assertThat(globals.rhrLeadFormConfig.otherSuccess).isEqualTo('');
-    assertThat(globals.rhrLeadFormConfig.thankYouUrl).isEqualTo('/thank-you');
+    assertThat(globals.rhrLeadFormConfig.thankYouUrls.other).isEqualTo('/thank-you');
     mockData.otherMethod = 'none';
     runCode(mockData);
     assertThat(globals.rhrLeadFormConfig.otherForm).isEqualTo('');
-    assertThat(globals.rhrLeadFormConfig.thankYouUrl).isEqualTo('');
-- name: Passes the thank you page of the listed forms
+    assertThat(globals.rhrLeadFormConfig.thankYouUrls.other).isEqualTo('');
+- name: Passes a separate thank you page for each ticked form
   code: |-
-    mockData.otherMethod = 'none';
-    mockData.listedThankYouUrl = '/thanks';
+    mockData.contactForm7 = true;
+    mockData.contactForm7ThankYouUrl = '/thank-you';
+    mockData.webflow = true;
+    mockData.webflowThankYouUrl = '/success';
+    mockData.elementor = false;
+    mockData.elementorThankYouUrl = '/done';
     runCode(mockData);
-    assertThat(globals.rhrLeadFormConfig.thankYouUrl).isEqualTo('/thanks');
+    assertThat(globals.rhrLeadFormConfig.thankYouUrls.contact_form_7).isEqualTo('/thank-you');
+    assertThat(globals.rhrLeadFormConfig.thankYouUrls.webflow).isEqualTo('/success');
+    assertThat(globals.rhrLeadFormConfig.thankYouUrls.elementor).isEqualTo('');
+    assertThat(globals.rhrLeadFormConfig.thankYouUrls.wpforms).isEqualTo('');
 setup: |-
   const globals = {};
   const mockData = {
@@ -727,4 +849,4 @@ setup: |-
 
 ___NOTES___
 
-Universal Lead Form Datalayer by RHR, version 1.0.2
+Universal Lead Form Datalayer by RHR, version 1.0.3

@@ -1,6 +1,6 @@
 /*!
  * Universal Lead Form Datalayer by RHR
- * Version 1.0.1 | Apache License 2.0
+ * Version 1.0.3 | Apache License 2.0
  *
  * Loaded by the Google Tag Manager template of the same name. Watches the
  * forms chosen in the tag and pushes one dataLayer event per successful lead.
@@ -14,6 +14,7 @@
   window.rhrLeadFormLoaded = true;
 
   var forms = config.forms || {};
+  var thankYouUrls = config.thankYouUrls || {};
   var PENDING_KEY = 'rhr_lead_form_pending';
   var PENDING_MAX_AGE = 10 * 60 * 1000;
   var DEDUPE_WINDOW = 3000;
@@ -333,7 +334,7 @@
     if (info.type === 'other') lastOther = snapshot;
     if (info.type === 'webflow') lastWebflow = snapshot;
     if (info.type === 'gravity_forms') lastGravity[info.id] = snapshot;
-    if (config.thankYouUrl || /^(gravity_forms|wpforms|formidable_forms|other)$/.test(info.type)) {
+    if (thankYouUrls[info.type] || /^(gravity_forms|wpforms|formidable_forms|other)$/.test(info.type)) {
       savePending(snapshot);
     }
   }
@@ -391,7 +392,8 @@
       formidable_forms: '.frm_message',
       other: config.otherSuccess
     }[pending.type];
-    var onThankYouPage = config.thankYouUrl && window.location.href.indexOf(config.thankYouUrl) > -1;
+    var thankYouUrl = thankYouUrls[pending.type];
+    var onThankYouPage = thankYouUrl && window.location.href.indexOf(thankYouUrl) > -1;
     if (onThankYouPage || (success && find(document, success).some(isVisible))) sendLead(pending);
   }
 

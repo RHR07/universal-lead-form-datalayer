@@ -51,11 +51,15 @@ Under **Other forms**, choose what happens after the form is sent, then fill in 
 | After sending | Required fields |
 | --- | --- |
 | It shows a success message | Form CSS selector, success message CSS selector |
-| It opens a thank-you page | Form CSS selector, part of the thank-you page URL (same domain) |
+| It opens a thank-you / success page | Form CSS selector, part of that page's URL (same domain) |
 
 GTM does not save the tag while one of these fields is empty.
 
-If a WordPress or Webflow form from the list opens a thank-you page, enter part of its URL under **More settings**.
+## Thank-you pages of the listed forms
+
+When you tick a WordPress or Webflow form, a **Thank-you / success page URL (optional)** field appears below it. Each form has its own field, so each can have its own page. Fill it in only if that form opens a thank-you or success page on the same domain. Leave it empty if the form shows a message on the same page.
+
+Ninja Forms and the other embedded forms do not have this field. They report the lead themselves.
 
 ## Good to know
 
