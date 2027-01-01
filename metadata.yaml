@@ -1,6 +1,8 @@
 homepage: "https://github.com/RHR07"
 documentation: "https://github.com/RHR07/universal-lead-form-datalayer"
 versions:
+  - sha: d1ef1cbf1e4197cf2e7068fc793d0892c62ee3e4
+    changeNotes: The event is now pushed on the thank-you page when its URL is set.
   - sha: 6ffccab1973a111c6e4bd8edbb944d0c6aa9f84a
     changeNotes: Each WordPress and Webflow form now has its own thank-you page field.
   - sha: 66c340cc45bbfcb37aba51505c57e76955fe41d1
