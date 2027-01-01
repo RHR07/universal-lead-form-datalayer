@@ -1,6 +1,6 @@
 /*!
  * Universal Lead Form Datalayer by RHR
- * Version 1.0.3 | Apache License 2.0
+ * Version 1.0.4 | Apache License 2.0
  *
  * Loaded by the Google Tag Manager template of the same name. Watches the
  * forms chosen in the tag and pushes one dataLayer event per successful lead.
@@ -18,6 +18,7 @@
   var PENDING_KEY = 'rhr_lead_form_pending';
   var PENDING_MAX_AGE = 10 * 60 * 1000;
   var DEDUPE_WINDOW = 3000;
+  var REDIRECT_WAIT = 5000;
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   var snapshots = new WeakMap();
@@ -282,12 +283,30 @@
     extra = extra || {};
     var info = identify(form) || {};
     var saved = snapshots.get(form);
-    sendLead({
+    var lead = {
       type: type,
       id: extra.id || info.id,
       name: extra.name || info.name,
       fields: (saved ? saved.fields : readFields(form)).concat(extra.fields || [])
-    });
+    };
+    if (thankYouUrls[type]) {
+      sendOnThankYouPage(lead);
+    } else {
+      sendLead(lead);
+    }
+  }
+
+  // The form was sent and a thank-you page is set, so that page sends the lead.
+  // If no new page opens, the lead is sent here so that it is not lost.
+  function sendOnThankYouPage(lead) {
+    var time = Date.now();
+    var stored = savePending({ info: lead, fields: lead.fields, time: time });
+    if (!stored) return sendLead(lead);
+    log('Lead waits for the thank-you page:', lead.type, clean(lead.id));
+    setTimeout(function () {
+      var pending = readPending();
+      if (pending && pending.time === time) sendLead(lead);
+    }, REDIRECT_WAIT);
   }
 
   /* ---------- Recognising forms in the page ---------- */
@@ -334,6 +353,8 @@
     if (info.type === 'other') lastOther = snapshot;
     if (info.type === 'webflow') lastWebflow = snapshot;
     if (info.type === 'gravity_forms') lastGravity[info.id] = snapshot;
+    // Elementor always reports success itself, so a click alone is not stored.
+    if (info.type === 'elementor') return;
     if (thankYouUrls[info.type] || /^(gravity_forms|wpforms|formidable_forms|other)$/.test(info.type)) {
       savePending(snapshot);
     }
@@ -365,7 +386,10 @@
         fields: mayUseUserData() ? snapshot.fields : [],
         time: snapshot.time
       }));
-    } catch (e) { /* Storage is blocked. */ }
+      return true;
+    } catch (e) {
+      return false; // Storage is blocked.
+    }
   }
 
   function clearPending() {

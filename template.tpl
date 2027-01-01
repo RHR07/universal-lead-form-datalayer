@@ -65,7 +65,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "contactForm7ThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -87,7 +87,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "elementorThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -109,7 +109,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "gravityFormsThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -131,7 +131,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "wpformsThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -160,7 +160,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "fluentFormsThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -182,7 +182,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "formidableFormsThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -204,7 +204,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "forminatorThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -279,7 +279,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "webflowThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -386,7 +386,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "thankYouUrl",
         "displayName": "Thank-you / success page URL",
         "simpleValueType": true,
-        "help": "Send a test form and look at the address of the page that opens. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The page must be on the same domain as the form.",
+        "help": "Send a test form and look at the address of the page that opens. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The page must be on the same domain as the form. The event is pushed on that page, so the tag must fire there too.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -510,7 +510,7 @@ const logToConsole = require('logToConsole');
 const makeTableMap = require('makeTableMap');
 const setInWindow = require('setInWindow');
 
-const LISTENER_URL = 'https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.3/lead-form-listener.js';
+const LISTENER_URL = 'https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.4/lead-form-listener.js';
 
 const usesMessage = data.otherMethod === 'message';
 const usesPage = data.otherMethod === 'page';
@@ -584,7 +584,7 @@ ___WEB_PERMISSIONS___
             "listItem": [
               {
                 "type": 1,
-                "string": "https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.3/lead-form-listener.js"
+                "string": "https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.4/lead-form-listener.js"
               }
             ]
           }
@@ -849,4 +849,4 @@ setup: |-
 
 ___NOTES___
 
-Universal Lead Form Datalayer by RHR, version 1.0.3
+Universal Lead Form Datalayer by RHR, version 1.0.4
