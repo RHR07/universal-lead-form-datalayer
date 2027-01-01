@@ -1,6 +1,8 @@
 homepage: "https://github.com/RHR07"
 documentation: "https://github.com/RHR07/universal-lead-form-datalayer"
 versions:
+  - sha: 66c340cc45bbfcb37aba51505c57e76955fe41d1
+    changeNotes: Required fields for other forms are checked before saving.
   - sha: 3d75d01e9278b0da82be6b98ad80254e31c96e63
     changeNotes: Form selector also accepts an element around the form.
   - sha: 1423d3eb4af325f0b274c5ec981a4045c3100194
