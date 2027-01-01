@@ -1,6 +1,6 @@
 /*!
  * Universal Lead Form Datalayer by RHR
- * Version 1.0.4 | Apache License 2.0
+ * Version 1.0.5 | Apache License 2.0
  *
  * Loaded by the Google Tag Manager template of the same name. Watches the
  * forms chosen in the tag and pushes one dataLayer event per successful lead.
@@ -19,6 +19,7 @@
   var PENDING_MAX_AGE = 10 * 60 * 1000;
   var DEDUPE_WINDOW = 3000;
   var REDIRECT_WAIT = 5000;
+  var SUBMIT_MAX_AGE = 60 * 1000;
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   var snapshots = new WeakMap();
@@ -265,6 +266,7 @@
     var now = Date.now();
     if (lastPush[key] && now - lastPush[key] < DEDUPE_WINDOW) return;
     lastPush[key] = now;
+    unconfirmed = null;
     clearPending();
 
     var userData = mayUseUserData() ? buildUserData(lead.fields) : null;
@@ -300,11 +302,14 @@
   // If no new page opens, the lead is sent here so that it is not lost.
   function sendOnThankYouPage(lead) {
     var time = Date.now();
-    var stored = savePending({ info: lead, fields: lead.fields, time: time });
+    var stored = savePending({ info: lead, fields: lead.fields, time: time }, true);
     if (!stored) return sendLead(lead);
+    unconfirmed = null;
+    waiting = true;
     log('Lead waits for the thank-you page:', lead.type, clean(lead.id));
     setTimeout(function () {
       var pending = readPending();
+      waiting = false;
       if (pending && pending.time === time) sendLead(lead);
     }, REDIRECT_WAIT);
   }
@@ -353,12 +358,24 @@
     if (info.type === 'other') lastOther = snapshot;
     if (info.type === 'webflow') lastWebflow = snapshot;
     if (info.type === 'gravity_forms') lastGravity[info.id] = snapshot;
-    // Elementor always reports success itself, so a click alone is not stored.
-    if (info.type === 'elementor') return;
+    // These forms always report success themselves, so a click alone is not stored.
+    if (/^(elementor|contact_form_7|fluent_forms)$/.test(info.type)) return;
+    // A sent lead is already waiting for its thank-you page.
+    if (waiting) return;
     if (thankYouUrls[info.type] || /^(gravity_forms|wpforms|formidable_forms|other)$/.test(info.type)) {
-      savePending(snapshot);
+      if (savePending(snapshot, false)) unconfirmed = snapshot;
     }
   }
+
+  // The button was pressed, but the form was not sent.
+  function dropUnconfirmed() {
+    if (!unconfirmed) return;
+    unconfirmed = null;
+    clearPending();
+  }
+
+  var unconfirmed = null;
+  var waiting = false;
 
   var lastOther = null;
   var lastWebflow = null;
@@ -375,16 +392,35 @@
     if (button && button.form && button.type !== 'reset') takeSnapshot(button.form);
   }, true);
 
+  // The browser refused to send the form because a field is not valid.
+  document.addEventListener('invalid', function (event) {
+    var form = event.target && event.target.form;
+    if (unconfirmed && form === unconfirmed.form && !form.noValidate) dropUnconfirmed();
+  }, true);
+
+  // The visitor is still filling in the form, so it was not sent yet.
+  document.addEventListener('input', function (event) {
+    if (unconfirmed && event.isTrusted && event.target.form === unconfirmed.form) dropUnconfirmed();
+  }, true);
+
+  // The page closes long after the button was pressed, or with an error in the form.
+  window.addEventListener('pagehide', function () {
+    if (!unconfirmed) return;
+    var tooOld = Date.now() - unconfirmed.time > SUBMIT_MAX_AGE;
+    if (tooOld || find(unconfirmed.form, '[aria-invalid="true"]').some(isVisible)) dropUnconfirmed();
+  });
+
   /* ---------- Forms that load a new page after sending ---------- */
 
-  function savePending(snapshot) {
+  function savePending(snapshot, confirmed) {
     try {
       window.sessionStorage.setItem(PENDING_KEY, JSON.stringify({
         type: snapshot.info.type,
         id: clean(snapshot.info.id),
         name: clean(snapshot.info.name),
         fields: mayUseUserData() ? snapshot.fields : [],
-        time: snapshot.time
+        time: snapshot.time,
+        confirmed: confirmed
       }));
       return true;
     } catch (e) {
@@ -418,7 +454,15 @@
     }[pending.type];
     var thankYouUrl = thankYouUrls[pending.type];
     var onThankYouPage = thankYouUrl && window.location.href.indexOf(thankYouUrl) > -1;
-    if (onThankYouPage || (success && find(document, success).some(isVisible))) sendLead(pending);
+    if (onThankYouPage || (success && find(document, success).some(isVisible))) {
+      sendLead(pending);
+      return;
+    }
+    // The same form is shown again, so the previous page did not send it.
+    if (!pending.confirmed && find(document, 'form').some(function (form) {
+      var info = identify(form);
+      return info && info.type === pending.type && clean(info.id) === pending.id;
+    })) clearPending();
   }
 
   /* ---------- Success messages that appear in the page ---------- */

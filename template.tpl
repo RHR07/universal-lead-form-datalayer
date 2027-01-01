@@ -510,7 +510,7 @@ const logToConsole = require('logToConsole');
 const makeTableMap = require('makeTableMap');
 const setInWindow = require('setInWindow');
 
-const LISTENER_URL = 'https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.4/lead-form-listener.js';
+const LISTENER_URL = 'https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.5/lead-form-listener.js';
 
 const usesMessage = data.otherMethod === 'message';
 const usesPage = data.otherMethod === 'page';
@@ -584,7 +584,7 @@ ___WEB_PERMISSIONS___
             "listItem": [
               {
                 "type": 1,
-                "string": "https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.4/lead-form-listener.js"
+                "string": "https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.5/lead-form-listener.js"
               }
             ]
           }
@@ -849,4 +849,4 @@ setup: |-
 
 ___NOTES___
 
-Universal Lead Form Datalayer by RHR, version 1.0.4
+Universal Lead Form Datalayer by RHR, version 1.0.5
