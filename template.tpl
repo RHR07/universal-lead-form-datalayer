@@ -193,28 +193,94 @@ ___TEMPLATE_PARAMETERS___
     "groupStyle": "ZIPPY_CLOSED",
     "subParams": [
       {
+        "type": "RADIO",
+        "name": "otherMethod",
+        "displayName": "Track a form that is not listed above",
+        "radioItems": [
+          {
+            "value": "none",
+            "displayValue": "No"
+          },
+          {
+            "value": "message",
+            "displayValue": "Yes, it shows a success message"
+          },
+          {
+            "value": "page",
+            "displayValue": "Yes, it opens a thank-you page"
+          }
+        ],
+        "simpleValueType": true,
+        "defaultValue": "none",
+        "help": "Choose what happens after the form is sent. Every field that appears below is required."
+      },
+      {
         "type": "TEXT",
         "name": "otherForm",
         "displayName": "Form CSS selector",
         "simpleValueType": true,
-        "help": "For a form that is not listed above. Select the form or the element around it. Also fill in one of the two fields below, so that only sent forms are counted.",
-        "valueHint": "#contact-form"
+        "help": "Tells the tag which form to track. On your website, right-click the form, choose Inspect and find its id or class. For id=\"contact-form\" enter <strong>#contact-form</strong>. For class=\"contact-form\" enter <strong>.contact-form</strong>. If the form has no id or class, use those of the box around it.",
+        "valueHint": "#contact-form or .contact-form",
+        "enablingConditions": [
+          {
+            "paramName": "otherMethod",
+            "paramValue": "message",
+            "type": "EQUALS"
+          },
+          {
+            "paramName": "otherMethod",
+            "paramValue": "page",
+            "type": "EQUALS"
+          }
+        ],
+        "valueValidators": [
+          {
+            "type": "NON_EMPTY",
+            "errorMessage": "Enter the CSS selector of the form."
+          }
+        ]
       },
       {
         "type": "TEXT",
         "name": "otherSuccess",
         "displayName": "Success message CSS selector",
         "simpleValueType": true,
-        "help": "The message that appears after the form is sent.",
-        "valueHint": ".success-message"
+        "help": "Tells the tag that the form was sent. Send a test form, right-click the message that appears (such as \"Thank you\"), choose Inspect and find its id or class. For id=\"success\" enter <strong>#success</strong>. For class=\"success\" enter <strong>.success</strong>.",
+        "valueHint": "#success or .success",
+        "enablingConditions": [
+          {
+            "paramName": "otherMethod",
+            "paramValue": "message",
+            "type": "EQUALS"
+          }
+        ],
+        "valueValidators": [
+          {
+            "type": "NON_EMPTY",
+            "errorMessage": "Enter the CSS selector of the success message."
+          }
+        ]
       },
       {
         "type": "TEXT",
         "name": "thankYouUrl",
         "displayName": "Thank-you page URL contains",
         "simpleValueType": true,
-        "help": "For forms that open a thank-you page on the same domain. Also works for the WordPress and Webflow forms above.",
-        "valueHint": "/thank-you"
+        "help": "Send a test form and look at the address of the page that opens. For example.com/thank-you enter <strong>/thank-you</strong>. The page must be on the same domain as the form. Also used for the WordPress and Webflow forms above.",
+        "valueHint": "/thank-you",
+        "enablingConditions": [
+          {
+            "paramName": "otherMethod",
+            "paramValue": "page",
+            "type": "EQUALS"
+          }
+        ],
+        "valueValidators": [
+          {
+            "type": "NON_EMPTY",
+            "errorMessage": "Enter part of the thank-you page URL."
+          }
+        ]
       }
     ]
   },
@@ -271,6 +337,21 @@ ___TEMPLATE_PARAMETERS___
     "groupStyle": "ZIPPY_CLOSED",
     "subParams": [
       {
+        "type": "TEXT",
+        "name": "listedThankYouUrl",
+        "displayName": "Thank-you page URL contains (WordPress and Webflow forms)",
+        "simpleValueType": true,
+        "help": "Optional. Fill this in only if a WordPress or Webflow form ticked above opens a thank-you page on the same domain.",
+        "valueHint": "/thank-you",
+        "enablingConditions": [
+          {
+            "paramName": "otherMethod",
+            "paramValue": "page",
+            "type": "NOT_EQUALS"
+          }
+        ]
+      },
+      {
         "type": "SIMPLE_TABLE",
         "name": "parameters",
         "displayName": "Extra event parameters",
@@ -326,6 +407,9 @@ const setInWindow = require('setInWindow');
 
 const LISTENER_URL = 'https://cdn.jsdelivr.net/gh/RHR07/universal-lead-form-datalayer@1.0.1/lead-form-listener.js';
 
+const usesMessage = data.otherMethod === 'message';
+const usesPage = data.otherMethod === 'page';
+
 const config = {
   eventName: data.eventName,
   dataLayerName: data.dataLayerName,
@@ -348,9 +432,9 @@ const config = {
     marketo: !!data.marketo,
     klaviyo: !!data.klaviyo
   },
-  otherForm: data.otherForm || '',
-  otherSuccess: data.otherSuccess || '',
-  thankYouUrl: data.thankYouUrl || '',
+  otherForm: (usesMessage || usesPage) && data.otherForm || '',
+  otherSuccess: usesMessage && data.otherSuccess || '',
+  thankYouUrl: usesPage && data.thankYouUrl || data.listedThankYouUrl || '',
   userData: data.userData,
   countryCode: data.countryCode || '',
   requireConsent: !!data.requireConsent,
@@ -600,6 +684,31 @@ scenarios:
     mock('isConsentGranted', false);
     runCode(mockData);
     assertThat(globals.rhrLeadFormConsent()).isEqualTo(false);
+- name: Uses only the fields of the chosen method
+  code: |-
+    mockData.otherForm = '#contact-form';
+    mockData.otherSuccess = '.success-message';
+    mockData.thankYouUrl = '/thank-you';
+    mockData.otherMethod = 'message';
+    runCode(mockData);
+    assertThat(globals.rhrLeadFormConfig.otherForm).isEqualTo('#contact-form');
+    assertThat(globals.rhrLeadFormConfig.otherSuccess).isEqualTo('.success-message');
+    assertThat(globals.rhrLeadFormConfig.thankYouUrl).isEqualTo('');
+    mockData.otherMethod = 'page';
+    runCode(mockData);
+    assertThat(globals.rhrLeadFormConfig.otherForm).isEqualTo('#contact-form');
+    assertThat(globals.rhrLeadFormConfig.otherSuccess).isEqualTo('');
+    assertThat(globals.rhrLeadFormConfig.thankYouUrl).isEqualTo('/thank-you');
+    mockData.otherMethod = 'none';
+    runCode(mockData);
+    assertThat(globals.rhrLeadFormConfig.otherForm).isEqualTo('');
+    assertThat(globals.rhrLeadFormConfig.thankYouUrl).isEqualTo('');
+- name: Passes the thank you page of the listed forms
+  code: |-
+    mockData.otherMethod = 'none';
+    mockData.listedThankYouUrl = '/thanks';
+    runCode(mockData);
+    assertThat(globals.rhrLeadFormConfig.thankYouUrl).isEqualTo('/thanks');
 setup: |-
   const globals = {};
   const mockData = {
@@ -618,4 +727,4 @@ setup: |-
 
 ___NOTES___
 
-Universal Lead Form Datalayer by RHR, version 1.0.1
+Universal Lead Form Datalayer by RHR, version 1.0.2

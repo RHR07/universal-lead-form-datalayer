@@ -46,10 +46,16 @@ Values that are not available are left out. For Google Ads enhanced conversions,
 
 ## Other forms
 
-Under **Other forms**, enter the CSS selector of the form or of an element around it, then one of these:
+Under **Other forms**, choose what happens after the form is sent, then fill in both fields that appear:
 
-- the CSS selector of the message shown after the form is sent
-- part of the thank-you page URL, on the same domain
+| After sending | Required fields |
+| --- | --- |
+| It shows a success message | Form CSS selector, success message CSS selector |
+| It opens a thank-you page | Form CSS selector, part of the thank-you page URL (same domain) |
+
+GTM does not save the tag while one of these fields is empty.
+
+If a WordPress or Webflow form from the list opens a thank-you page, enter part of its URL under **More settings**.
 
 ## Good to know
 
