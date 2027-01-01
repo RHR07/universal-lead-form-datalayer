@@ -65,7 +65,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "contactForm7ThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so set this tag to fire on <strong>All Pages</strong>.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -87,7 +87,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "elementorThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so set this tag to fire on <strong>All Pages</strong>.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -109,7 +109,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "gravityFormsThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so set this tag to fire on <strong>All Pages</strong>.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -131,7 +131,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "wpformsThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so set this tag to fire on <strong>All Pages</strong>.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -160,7 +160,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "fluentFormsThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so set this tag to fire on <strong>All Pages</strong>.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -182,7 +182,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "formidableFormsThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so set this tag to fire on <strong>All Pages</strong>.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -204,7 +204,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "forminatorThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so set this tag to fire on <strong>All Pages</strong>.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -279,7 +279,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "webflowThankYouUrl",
         "displayName": "Thank-you / success page URL (optional)",
         "simpleValueType": true,
-        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so the tag must fire there too.",
+        "help": "Leave this empty if the form shows a message on the same page. If it opens a thank-you or success page on the same domain, enter part of that address. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The event is pushed on that page, so set this tag to fire on <strong>All Pages</strong>.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
@@ -386,7 +386,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "thankYouUrl",
         "displayName": "Thank-you / success page URL",
         "simpleValueType": true,
-        "help": "Send a test form and look at the address of the page that opens. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The page must be on the same domain as the form. The event is pushed on that page, so the tag must fire there too.",
+        "help": "Send a test form and look at the address of the page that opens. For example.com/thank-you enter <strong>/thank-you</strong>. For example.com/success enter <strong>/success</strong>. The page must be on the same domain as the form. The event is pushed on that page, so set this tag to fire on <strong>All Pages</strong>.",
         "valueHint": "/thank-you or /success",
         "enablingConditions": [
           {
