@@ -1,6 +1,8 @@
 homepage: "https://github.com/RHR07"
 documentation: "https://github.com/RHR07/universal-lead-form-datalayer"
 versions:
+  - sha: 36c4b86730d6f0e3710785d95fe50212886e81aa
+    changeNotes: Leads are no longer stored when the form was not actually sent.
   - sha: b003cd34e49e06c78d143543f7614fdaf2e21093
     changeNotes: Clearer help text for the thank-you page fields.
   - sha: d1ef1cbf1e4197cf2e7068fc793d0892c62ee3e4
